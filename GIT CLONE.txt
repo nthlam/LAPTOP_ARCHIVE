@@ -1,0 +1,9 @@
+GIT CLONE
+1. xem danh sách các nhánh:
+git ls-remote --heads <repo-url>
+
+2. clone từ 1 nhánh con:
+git clone --branch /*develop*/ --single-branch /*https://github.com/username/project.git*/
+
+ví dụ:
+git clone --branch ml/train-models --single-branch https://github.com/IoT-Challenge-2025/icc-25-nova.git

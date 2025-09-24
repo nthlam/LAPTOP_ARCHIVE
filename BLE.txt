@@ -1,0 +1,102 @@
+NOTION link: https://www.notion.so/BLE-vs-BLT-classic-2250ffdcc2a280f49dd7f5fca8c8b177?source=copy_link
+BLE 
+
+1. band: 2.4Ghz
+2. 40 channels
+	37 là kênh quảng bá
+3. central
+peripheral
+GATT
+service: nhóm chức năng 
+characteristic: dữ liệu cụ thể (tương ứng với chức năng)
+
+peri -> central: NOTIFY
+central -> peri: WRITE
+
+4. range: ~1km phụ thuộc cấu hình
+nhờ FEC: phụ hồi dữ liệu lỗi
+
+5. low power consumption:
++ bằng cách tắt truyền adudio
+chỉ hoặt động khi cần -> sleep
++ BLE sẽ gửi gói tin quảng bá -> central sẽ quét mà ko cần kết nối -> ko cần giữ kết nối -> tiết kiệm pin
++ truyền data trong tgian ngắn
+có thể điều chỉnh:
+interval truyền (1s/ lần || 10s/ lần)
+
+central đảm nhận quét liên tục -> tốn nhiều nl hơn
+
+==========================
+HỌC TRÊN ET_HUST
+
+BLE chung:
+broadcast -> ko kết nối
+BLE có thể 1-1, 1-n, n-n
+bị giới hạn bơi kc: 50-80m, số device: 20
+40 kênh -> 3 kênh quảng bá + 37 kênh truyền data
+tai nghe: advertising (cứ con nào phát ra đc địa chỉ kết nối)
+điện thoại: scanning
+
+
+Bluetooth Mesh:
+nhiều node -> nhiều device
+ko có truyền data-> chỉ có 3 kênh 37 38 39
+hỗ trợ từ blutooth 4.0
+max 32767 node
+làm theo kiểu lan truyền trong mạng
+Benefit:
+	các phần hỗ trợ ble đều có hỗ trợ mesh
+	bảo mật
++ bảo mật hơn zigbee -> dùng nhiều trong nhà máy
++ ble dùng nhiều trong smarthome
+ko dùng trên IP
+hiện tại ble phổ biến hơn do ko cần 1 con server ở giữa (kết nối mạng rồi actor điều khiển qua mạng)
+1 node = n element
+element -> 1 model -> vd 1 model có 2 states on/off
+mỗi scenes: 1 kịch bản thay đổi nhiều states : vd về nhà bật 2 đèn
+
+Group address:
+1 node có thể có thể gắn với 1 group address (0xFF00->0xFFFB)
+0xFFFF: gửi đến các địa chỉ
+phần địa chỉ trên đc gắn với bản tin, các node khi giải mã message đc address sau đó so sánh 
+
+điện thoại có thể là provision,
+-> điện thoại ko thể là node trong mạng ble mesh
+| Thiết bị         | Vai trò                                                             
+| Giỏ hàng         | **Publisher**: gửi thông báo “tôi muốn mở cổng 2” đến group `Cổng2` |
+| Cổng số 2        | **Subscriber**: đăng ký với group `Cổng2` để nhận gói đó và mở cửa  |
+ 
+cho các node( gateway làm trong 1 group)
+
+NOTION
+
+
+
+
+
+
+
+
+
+
+
+
+Cần mang:
+hộp đồ
+máy sấy
+ipad + sạc 
+sạc iphone
+miếng xốp
+
+
+
+
+
+
+
+
+
+
+
+
+

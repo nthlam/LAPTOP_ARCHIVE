@@ -1,0 +1,103 @@
+Gecko SDK: là nền tảng cũ của silabs
+Sim SDK: nền tẳng mới
+
++ is typically done on a desktop
+
+phase: giai đoạn
+offer: cung cấp
+aid: hỗ trợ
+
+//==//
+model profiling: có thứ cần quan tâm
+ flash cho .tflite
+ RAM cho runtime
+ latency cho thực thi
+ energy consumed
+ CPU sd bn vòng
+estimated: ước lượng
+measured: đo lường
+=> dùng tool để đánh giá 
+
+kết quả để: so sánh kiến trức MobileNet// CNN
+kiểm tra xem đủ nhẹ không
+
+có thể cái này chỉ tính toán trên EFR32xG34
+//==//
+
+model Archive File:
+là file nén Zip sau khi train model bằng MLTK gồm: .py-> định nghĩa nodel
+.tflite: model đã quantize
+.h model gốc, chưa tối ưu
+train/ eval/: log+ biểu đồ+ kết quả đánh giá
+parsed: đc phân tích
+
+//==// 
+DEPLOY MODEL:
+khi train thu được file .tflite 
+=> dùng c/c++ ddeer load .tflite vào bộ nhớ, đọc sensor data đẩy vào model
+-> nhận kết quả
+**  Build firmware
+
+Dùng Gecko SDK (Silicon Labs) hoặc ESP-IDF (ESP32) để biên dịch code C++ + file .tflite thành firmware .bin
+
+//==//
+TRAIN MODEL:
+có thể train trên model đi thuê, qua SSH
+
+
+
+//== MORE ==//
+so sánh model C++ và Python
+invoke(): gọi 
+model C++: khi systems không hỗ trợ ML, tối ưu cực cao cho phần cứng: ví dụ FPGA, DSP
+vd: Darknet(C/C++) cho YOLO
+TinyCNN, Arm CMSIS
+-> chạy trên chip cực hạnn chế tài nguyên
+
+
+
+////////////////////
+// Part 1// INSTALL MLTK 
+url:https://siliconlabs.github.io/mltk/docs/installation.html
+
+1.1 Chạy bằng MLTK package
+1.2 chạy bằng Colab
+1.3 chạy bằng local 
+dùng C++ python Wrappers trong MLTK
+
+
+
+// Part 2: sau khi thu được .tflite //
+accelerator (GPU/NPU trên chip)
+chạy inference: chính là cho data chạy qua file trọng số
+2.1 đánh giá model: chạy profile
+url:https://siliconlabs.github.io/mltk/docs/command_line/profile.html
+EX: /* mltk profile your_model.tflite --estimates */
+=> nếu model quá nặng thì quantization: int8 / float32
+=> + pruning(cắt bỏ weight)
+
+======
+loss
+accuracy
+epoch
+steps
+verbose
+
+Resume training, dry-run, tuỳ chỉnh epochs.
+=====
+CẤU TRÚC PRJ magic-wand
+tflite_micro_magic_wand.py (định nghĩa kiến trúc model)
+
+data/ chứa dữ liệu
+
+accelerometer/... chứa hàm load, augment dữ liệu
+
+
+=========
+MVP - matrix vector Processor
+là chip có sẵn trong silabs
+để nhận data-> xử lí AI
+
++ MVP là bộ gia tốc phần cứng → hỗ trợ phép tính ma trận, tích chập (convolution), ReLU,...
++ Tăng tốc độ inference gấp 8 lần so với Cortex-M
++ Tiêu tốn điện năng thấp hơn tới 6 lần

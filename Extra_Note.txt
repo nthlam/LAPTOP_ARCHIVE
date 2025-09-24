@@ -1,0 +1,16 @@
+***SO SÁNH Default và Debug ****
+| Tiêu chí           | GNU Default                                        | GNU Debug                                            |
+| ------------------ | -------------------------------------------------- | ---------------------------------------------------- |
+| 🎯 Mục đích        | Build để chạy thật (release)                       | Build để debug (gỡ lỗi)                              |
+| ⚙️ Tối ưu hóa      | Thường bật tối ưu hóa (ví dụ: `-O2`, `-Os`)        | Tắt tối ưu hoặc tối ưu nhẹ (`-O0`)                   |
+| 🐞 Thông tin debug | Không chứa                                         | Có chứa (dùng với GDB hoặc debug tool)               |
+| 📦 Kích thước file | Nhỏ hơn                                            | Lớn hơn vì chứa symbol, debug info                   |
+| 🛠️ Dễ debug       | Khó (code bị tối ưu, khó đặt breakpoint chính xác) | Dễ hơn (giữ nguyên tên biến, dòng lệnh, stack trace) |
+| ⚡ Tốc độ chạy      | Nhanh hơn                                          | Chậm hơn (do không tối ưu hóa)                       |
+
+
+***** Mở serial cốnle
+Kết nối board với máy tính qua USB. Đảm bảo board đã được nhận diện trong Simplicity Studio 5.
+Mở Simplicity Studio 5 và chọn thiết bị của bạn trong tab Debug Adapters. (có thể mở window -> view rồi tìm debug adapter)
+Chuột phải vào thiết bị và chọn Launch Console (hoặc nhấn vào biểu tượng console trên thanh công cụ).
+Trong cửa sổ console vừa mở, chuyển sang tab "Serial 1" để xem dữ liệu truyền qua VCOM (USART). Đây là nơi hiển thị các dữ liệu debug hoặc dữ liệu bạn gửi từ ứng dụng trên board qua UART VCOM.

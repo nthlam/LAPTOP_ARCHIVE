@@ -1,0 +1,50 @@
+LẬP TRÌNH UART + NGẮT + CRC:
+
+
+
+///===NOTE===///
+// phân biệt polling và ngắt
+ART không bắt buộc TX là polling – RX là interrupt, mà tùy lập trình viên cấu hình.
+
+Tuy nhiên, thực tế thông dụng:
+
+TX thường dùng polling hoặc DMA
+
+RX thường dùng interrupt hoặc DMA
+
+Lý do: Dữ liệu đến bất chợt, còn gửi thì chủ động nên xử lý khác nhau.
+//
+Trong hệ sinh thái Silicon Labs, "IOStream" và "UART" là hai khái niệm liên quan nhưng không giống nhau:
+UART (Universal Asynchronous Receiver/Transmitter) là một giao diện phần cứng (hardware peripheral) dùng để truyền nhận dữ liệu nối tiếp không đồng bộ giữa vi điều khiển và các thiết bị khác.
+IOStream là một lớp phần mềm trừu tượng (software abstraction layer) cho phép thao tác nhập/xuất dữ liệu qua nhiều loại giao diện vật lý khác nhau (ví dụ: UART, RTT, SWO, VUART, debug...). IOStream cung cấp API thống nhất để đọc/ghi dữ liệu mà không cần quan tâm đến chi tiết phần cứng bên dưới. Khi sử dụng IOStream, bạn có thể dễ dàng chuyển đổi giữa các loại giao diện mà không phải thay đổi nhiều trong mã nguồn ứng dụng.
+
+//
+app_log_info(...) 
+  ↓
+vsnprintf(...) // định dạng chuỗi
+  ↓
+app_log_write()
+  ↓
+sl_iostream_write()
+  ↓
+sl_iostream_eusart_write()
+  ↓
+Ghi vào thanh ghi EUSART (TXDATA)
+///
+Khi có dữ liệu nhận về, ngắt phần cứng sẽ lưu dữ liệu vào buffer nội bộ của IO Stream.
+Hàm sl_iostream_read() không tự động vào ngắt. Thay vào đó, nó lấy giá trị từ buffer
+
+/////
+| Thuật ngữ      | Ý nghĩa                                                                                                                                           
+| **Push-pull**  | Chân có thể **kéo lên (3.3V)** hoặc **kéo xuống (0V)** → điều khiển tín hiệu rõ ràng, nhanh                                                       |
+| **Open-drain** | Chân **chỉ có thể kéo xuống 0V**, còn khi “không kéo” thì trạng thái **hở (floating)** – cần điện trở 		  kéo lên (pull-up) bên ngoài hoặc trong chip |
+
+3. Vậy TX của UART dùng Push-pull hay Open-drain?
+→ TX của UART thường dùng Push-Pull để đảm bảo:
+
+Tín hiệu có biên độ rõ ràng (đầy đủ 0 ↔ 3.3V hoặc 5V)
+
+Không cần thêm điện trở kéo lên ngoài
+
+Tốc độ truyền cao hơn (không phụ thuộc pull-up chậm)
+

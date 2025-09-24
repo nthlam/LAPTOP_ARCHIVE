@@ -1,0 +1,26 @@
+cảm biến IMU  (Inertial Measurement Unit) 
+1. gyroscope
+khi để im thì trả về [0.0 0.0 0.0]
+do gyro chỉ đo tốc độ quay
+=> tính tốc độ quay quanh 1 trục
+
+2. cảm biến gia tốc kế (accel)
+đo góc dùng tốc kế + phân tích trọng lực để tính góc lệch
+=> trả về gia tốc theo 3 trục
+đơn vị (m/s2)=g
+
+
+3. cảm biến từ trường
+=> định hướng như la bàn
+
+** LỌC DỮ LIỆU
++dùng bộ lọc thông thấp lọc
++Lọc bias (chỉ số khi đứng yên)
+
+
+
+======== CÀI SOFTWARE ======
+1. cài bluetooth
+
+
+

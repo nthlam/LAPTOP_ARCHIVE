@@ -1,0 +1,39 @@
+*** PI 5 ***
+PuTTY để kết nối SSH
+-> ban đầu không có kết nối phải dùng uart để kết nối đến pi -> mở kết nối vnc + lấy ip
+
+
+VNC kết nối màn hình
+0. cài bootloader
+0.1 cài SD formater + quick format vẫn có thể lấy lại được data bằng phần mềm + overwrite thì sẽ xóa từng sector
+
+
+1. cài hệ điều hành pi5
+format sd -> cài pi5
++chọn 64bit-legacy
++ chọn Ctrl shift X -> cài đặt advanced
+   -> ssh
+   -> wifi
+   -> username: pi
+	pass: pi
+   -> hostname: tên của pi trong nội bộ(thay ip) -> mặc định là raspberrypi
+	hiện tại là:
+	pi@raspberrypi:~ $ hostname
+	raspberrypi
+
+set local Hanoi
++ service -> enable SSH + use password
+
+2. cài PuTTY
++ chọn port 22 + SSH + hostname: raspberrypi
++ login as: username + pass
+
+2.1 nếu dùng LAN thì
++ vào cài đặt internet -> ip của Pi là config... IPv4 (IP này hình như ko phải của PI :)))
++ vào cài đặt wifi -> bật shared internet để Pi có thể kết nối internet -> chọn enable+chọn ethernet(card mạng của Pi) => 1 đc cấp địa chỉ ip mới
+
+=> ping -4 raspberrypi.local để biết địa chỉ đây mới chuẩn
+
+2.2 nếu muốn thêm wifi thì dùng SSH
+
+2.3 tải VNC để kết nối sau

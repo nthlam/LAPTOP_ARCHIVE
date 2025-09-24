@@ -1,0 +1,2 @@
+CSV
+c1: gõ cmd: echo Timestamp,Session,F_Weight,R_Weight,Temperature,Accel_X,Accel_Y,Accel_Z,P_State,True_Weight,State > data.csv

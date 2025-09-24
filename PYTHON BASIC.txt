@@ -1,0 +1,20 @@
+PYTHON BASIC
+1.1 cài python3
+Anaconda để cài các thư viện dễ hơn, có gui thay vì dùng cmd
+1.2 thêm path vào system
+C:\Users\DELL\AppData\Local\Programs\Python\Python312
+
+3.1
+CÁCH TẠO MÔI TRƯỜNG ẢO // vì mỗi project sẽ dùng các thư viện khác nhau
+
+python -m venv myenv       # Tạo
+source myenv/bin/activate  # Kích hoạt (Linux)
+	.\myenv\Scripts\activate   # Windows
+tải các thư viện: pip install -r requirements.txt
+
+
+# Sau đó pip install thoải mái
+pip install tensorflow==2.9.1
+
+===========
+mở env => .\.venv\Scripts\Activate.ps1

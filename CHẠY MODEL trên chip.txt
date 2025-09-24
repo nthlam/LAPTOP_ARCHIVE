@@ -1,0 +1,100 @@
+CHẠY MODEL trên chip:
+CHAT_GPT_question: https://chatgpt.com/share/68863d32-921c-8009-97d1-ffd724efc959
+----------------------
+[Sensor Data] → Ghi vào input tensor
+      ↓
+[Invoke()] → Chạy model
+      ↓
+[Output Tensor] → Đọc kết quả
+      ↓
+[Action] → Log, LED, BLE, ...
+----------------------
+1. tạo project bluetooth boostloader (tra apploader -> chọn cái đầu)
+-> hỗ trợ cập nhật OTA
+prj này chọn để vào file data.s37 để flash code lên chip
+-> chỉ chạy 1 lần
+
+2. tạo prj chính: 
+BLT GATT config: GATT là cách dữ liệu BLE được tổ chức và truyền đi:
+
+Gồm các services
+2.1 chọn config tools -> có phần GATT cài cho BLE (có thê k để ý)
+2.2 cài component /io steam/ -> driver -> IO Stream EUSART
+2.3 cài log trong app/utility/Log
+2.4 cài simple led trong platform/driver/led/simple led
+2.5 thêm simple button
+2.6 cài ICM20689 -> cài cả 2 Motion sénor và driver for invenSense
+2.7 tra IMU và cài inertial measurement
+do IMU ko tự khởi động khi mở nguồn nên cần:
+-> 2.8 boad control -> config -> enable inertial measurement
+2.9 cài 
+ -> enable. sau đó install tensorflowLiteMicro
+-> config tensorflow lite: tensor Area Size là 8192
+một vùng RAM được cấp phát tĩnh để lưu khi chạy model: tensor đầu vào/ra, tensor trung gian, stack cho kernel,...
+
+3.  Copy model mẫu
+3.1 cop hết file .h .c vào 
+3.2 cop folder tflite vào folder config (trong sim5)
+=> build
+/config chứa các file cấu hình các chân, i2c,... (tự gen code khi mình thêm component)
+sim tự nhận ra model trong /config
+config/
+└── magic_wand.tflite         <-- model này được build thành app_model
+chỉ việc dùng app_model dưới code
+
+////
+CHẠY PYQT
+1. tạo môi trường ảo: 
+-> sau đó kích hoạt: .\venv\IOT_NOVA|BTLogger-2.0
+2. Cài thư viện cần thiết
+pip install -r requirements.txt
+3. chạy chương trình
+python app.py
+
+
+//***?
+// === SL_WEAK là hàm sẽ chạy nếu ko bị định nghĩa ở chỗ khác ==//
+//app_assert(condition, message); là hàm kiểm tra điều kiện(check lỗi) rồi đưa cảnh báo
+//
+✅ Kết luận nên dùng gì?
+Mục tiêu của bạn	                Cách nên dùng
+Demo, thử nghiệm, linh hoạt	        xTaskCreate()
+Ứng dụng sản phẩm thật sự, tối ưu RAM	xTaskCreateStatic()
+Cần xác định lỗi RAM, debug rõ ràng	xTaskCreateStatic()
+
+//
+quản lý TASK nhưu nào cho hợp lí?
+khi đổi các mode thì nên:
++ tạo task mới -> task cho riêng nó và xóa task mode cũ
++ hay cho tất cả các task chạy và dùng biến mode_state để chia task nào này task nào k chạy
+//
+xEventGroupSetBits(xEventGroup, ICM40627_READY_BIT); là gì?
+dùng để set bit(flag) báo hiệu đã có data ICM40627 -> mục đích: khi đã đủ cả icm40627 và hx711 thì sẽ thực hiện gửi dữ liệu
+cụ thể:
++ xEventGroup = xEventGroupCreate(); phải đc gọi trc để tạo xEventGroup
++ Hàm xEventGroupSetBits(xEventGroup, HX711_READY_BIT); được dùng để:
+Báo hiệu dữ liệu từ HX711 đã sẵn sàng
+Đánh thức các task khác đang chờ bit đó để xử lý tiếp
+//
+prj ko chạy:
+một số lỗi là
+- chưa đúng bootloader
+- heap size của freeRTOS quá nhỏ
+- xung đột nhiều luồng cùng đọc bufffer của uart vì dùng app_log
+//
+🔁 2. Việc để ưu tiên cao hay thấp ảnh hưởng gì?
+Ưu tiên cao	Ưu tiên thấp
+Luôn được CPU chọn trước khi task thấp chạy 	     Chỉ chạy khi không có task nào ưu                     tiên cao hơn
+Thích hợp cho task real-time, cần phản hồi nhanh     Dành cho các task có thể delay
+Gây đói CPU cho task khác nếu chạy liên tục	     Có thể bị delay nếu hệ thống bận
+//
+import file lỗi đường dẫn thì:
+chọn "more option import"
+-> chọn archive -> như trong stm32cube
+//
+--Post-build-- là các bước xử lý tự động được thực hiện sau khi quá trình build (biên dịch) dự án hoàn thành. Trong Simplicity Studio, các bước này được định nghĩa trong file YAML có đuôi --.slpb-- (post-build file). Các tác vụ post-build phổ biến bao gồm: copy file, chuyển đổi định dạng file, tạo file GBL, tạo file OTA, thêm chữ ký số, kiểm tra CRC, v.v. Các bước này giúp chuẩn bị file firmware cuối cùng để nạp lên chip hoặc phân phối cho sản xuất
+
+
+
+
+

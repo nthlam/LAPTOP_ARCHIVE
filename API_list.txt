@@ -1,0 +1,75 @@
+Log in:
+POST /api/login
+req:
+{
+  "username": "admin",
+  "password": "123456"
+}
+===============
+Log out
+===============
+Heatmap Analysis
+GET /api/heatmap
+
+req
+{
+"start_time": "2025-09-01T00:00:00Z",
+"end_time": "2025-09-01T23:59:59Z"
+}
+
+res
+{
+"cells":[
+    { "x": 10, "y": 15, "timestamp": "2025-09-01T00:00:00Z" },
+    { "x": 11, "y": 15, "timestamp": "2025-09-01T00:00:59Z" }
+ ]
+}
+===============
+GET /api/products
+res: full sản phẩm
+{
+  [
+   "product_id": 1,
+   "name": "bimbim",
+   "location":
+          {
+	    "x": 2300,
+            "y": 3333
+          }
+   ]
+}
+
+===============
+GET /api/products/:session_id
+res: các sản phẩm trong 1 session
+{
+  [
+   "product_id": 1,
+   "name": "bimbim",
+   "quantity": 10,
+   "location":
+          {
+	    "x": 2300,
+            "y": 3333
+          }
+   ]
+}
+
+===============
+GET /api/all_session_id
+{
+   [
+    "session_id": 1,
+    "time" : "2025-09-01T00:00:59Z"
+   ]
+}
+
+===============
+
+
+
+
+
+
+
+
